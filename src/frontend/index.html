@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | GreenEdge</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
+        h1 { text-align: center; color: #2c3e50; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .card { background: #ecf0f1; padding: 10px; border-radius: 5px; }
+        .card h3 { margin: 0; font-size: 0.8em; color: #7f8c8d; }
+        .card p { margin: 5px 0 0 0; font-weight: bold; font-size: 1.2em; }
+        .timestamp { font-size: 0.8em; color: #95a5a6; margin-top: 5px; font-style: italic; text-align: right; }
+    </style>
+</head>
+<body>
+    <h1>📊 Dashboard GreenEdge</h1>
+
+    <div class="dashboard-grid">
+        <div class="container">
+            <h2>Cloud ☁️</h2>
+            <div class="stats-grid">
+                <div class="card"><h3>Latencia</h3><p id="cloud-latencia">--</p></div>
+                <div class="card"><h3>Energía</h3><p id="cloud-energia">--</p></div>
+                <div class="card"><h3>Datos</h3><p id="cloud-datos">--</p></div>
+                <div class="card"><h3>Paquetes</h3><p id="cloud-paquetes">--</p></div>
+            </div>
+            <p class="timestamp">Última actualización: <span id="cloud-fecha">--</span></p>
+        </div>
+
+        <div class="container">
+            <h2>Edge 🌳</h2>
+            <div class="stats-grid">
+                <div class="card"><h3>Latencia</h3><p id="edge-latencia">--</p></div>
+                <div class="card"><h3>Energía</h3><p id="edge-energia">--</p></div>
+                <div class="card"><h3>Datos</h3><p id="edge-datos">--</p></div>
+                <div class="card"><h3>Filtrados</h3><p id="edge-filtrados">--</p></div>
+            </div>
+            <p class="timestamp">Última actualización: <span id="edge-fecha">--</span></p>
+        </div>
+
+        <div class="container"><canvas id="energiaChart"></canvas></div>
+        <div class="container"><canvas id="latenciaChart"></canvas></div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
