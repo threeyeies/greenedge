@@ -1,0 +1,10 @@
+# Dependencias del Proyecto GreenEdge
+# Backend API y Servidor Web
+Flask==3.0.0
+Flask-Cors==4.0.0
+
+# Conector de Base de Datos PostgreSQL
+psycopg2-binary==2.9.9
+
+# Nota: Las librerías 'random', 'datetime' y 'time' son nativas de Python 
+# y no requieren instalación externa.
