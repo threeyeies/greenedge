@@ -42,4 +42,4 @@ CREATE TABLE metrica_simulacion (
 
 -- Insertar los datos base
 INSERT INTO escenario (nombre) VALUES ('Cloud'), ('Edge');
-INSERT INTO dispositivo (nombre) VALUES ('Sensor Movimiento (Cloud)'), ('Gateway (Edge)');
+INSERT INTO dispositivo (nombre) VALUES ('Sensor de Temperatura (Cloud)'), ('Gateway (Edge)');
