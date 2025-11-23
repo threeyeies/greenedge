@@ -1,22 +1,22 @@
--- Limpiar tablas si existen (para pruebas)
+-- Limpiar tablas previas para aplicar cambios
 DROP TABLE IF EXISTS metrica_simulacion;
 DROP TABLE IF EXISTS ejecucion_simulacion;
 DROP TABLE IF EXISTS escenario;
 DROP TABLE IF EXISTS dispositivo;
 
--- Tabla 1: Escenarios (Cloud vs Edge)
+-- Tabla 1: Escenarios
 CREATE TABLE escenario (
     id_escenario SERIAL PRIMARY KEY,
-    nombre VARCHAR(50) UNIQUE NOT NULL -- 'Cloud' o 'Edge'
+    nombre VARCHAR(50) UNIQUE NOT NULL
 );
 
--- Tabla 2: Dispositivos (Sensores)
+-- Tabla 2: Dispositivos
 CREATE TABLE dispositivo (
     id_dispositivo SERIAL PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL -- 'Sensor de Movimiento', 'Gateway de Borde'
+    nombre VARCHAR(100) NOT NULL
 );
 
--- Tabla 3: Ejecuciones (Cada vez que corres el script)
+-- Tabla 3: Ejecuciones
 CREATE TABLE ejecucion_simulacion (
     id_ejecucion SERIAL PRIMARY KEY,
     id_escenario INT REFERENCES escenario(id_escenario),
@@ -24,22 +24,22 @@ CREATE TABLE ejecucion_simulacion (
     duracion_total_segundos INT NOT NULL
 );
 
--- Tabla 4: Métricas (Los datos para el dashboard)
+-- Tabla 4: Métricas (Actualizada con fecha_hora)
 CREATE TABLE metrica_simulacion (
     id_metrica SERIAL PRIMARY KEY,
     id_ejecucion INT REFERENCES ejecucion_simulacion(id_ejecucion),
     id_dispositivo INT REFERENCES dispositivo(id_dispositivo),
     tiempo_simulado_seg INT NOT NULL,
     
-    -- Métricas Clave
+    -- CAMBIO: Nueva columna para persistir fecha y hora exacta
+    fecha_hora TIMESTAMP NOT NULL, 
+    
     latencia_ms DECIMAL(10, 2) NOT NULL,
     datos_enviados_kb DECIMAL(10, 2) NOT NULL,
     consumo_energia_wh DECIMAL(10, 4) NOT NULL,
-    
-    -- Columna de filtro (para saber si el paquete se procesó localmente o se envió)
     procesado_en_edge BOOLEAN DEFAULT FALSE
 );
 
--- Insertar los datos base
+-- Datos iniciales
 INSERT INTO escenario (nombre) VALUES ('Cloud'), ('Edge');
 INSERT INTO dispositivo (nombre) VALUES ('Sensor Movimiento (Cloud)'), ('Gateway (Edge)');
